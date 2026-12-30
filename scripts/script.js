@@ -146,7 +146,7 @@ let findChat = setInterval(function () {
   
       message("Looking for chatbox" + dots);
       
-      chatReader.find();
+      chatReader.find() || findChatFallback(chatReader);
     }
     catch (e) {
       if (e.message == "capturehold failed") {
